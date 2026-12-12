@@ -84,6 +84,9 @@ ADC) exposed as OSC via Python/CircuitPython/Blinka.
   (`scripts/oled_ui.py`, written but not hardware-verified), and a fader-driven
   stand-alone effect mode needing no computer - all confirmed working
   on real hardware).
+- `case/case-model-notes.md` — FreeCAD case model notes (3 mm doubled panels,
+  buttons, label window, mounting, assembly links, MCP quirks); the `.FCStd`
+  files in `case/` are the source of truth
 - `pb1_internet_share.md`, `pocketbeagle2-internet-sharing.md` — near-duplicate
   guides for sharing host internet to the board over USB (NetworkManager +
   systemd-networkd); differ only in IP subnet / board identity — check which

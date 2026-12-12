@@ -229,3 +229,33 @@ service itself. See `ads7830-to-osc.service` for how to check status/logs
 or override the OSC host/port/I2C bus afterwards. Safe to re-run - or just
 run `./setup_pb2.py` with no arguments to do this and everything else in
 one go.
+
+## back up the SD card / move it to a smaller card
+
+A raw `dd` of a 32GB card won't fit on a 16GB one, but the card's real
+content is small (~5GB used), so it can be restored onto a smaller card
+without any boot-config changes:
+
+- `fstab` and `extlinux.conf` only use device names (`/dev/mmcblk1pN`),
+  never UUIDs, and the bootloader (`tiboot3.bin`, `tispl.bin`,
+  `u-boot.img`) lives inside the FAT `BOOT` partition, not in raw
+  sectors - so a file-level copy boots fine.
+- Method (verified on real hardware, 32GB -> 16GB):
+  1. Back up the whole source card:
+     `sudo sh -c 'dd if=/dev/sdX bs=4M status=progress | zstd -T0 -3 > backup.img.zst'`
+     (~3GB for a mostly empty 32GB card).
+  2. Decompress to a *sparse* image (`zstd -d --sparse`) and loop-mount it
+     read-only (`losetup -r -P`).
+  3. Raw-copy the start of the image up to the end of partition 2
+     (partition table + `BOOT` + swap) to the new card - same UUIDs and
+     PARTUUIDs as the original.
+  4. Rewrite the partition table so partition 3 fills the new card
+     (`sfdisk`), `mkfs.ext4` it with the original label/UUID, and
+     `rsync -aHAX` the rootfs across (mount the source with
+     `ro,noload`).
+  5. Verify with a dry-run `rsync` and `e2fsck -fn`.
+- The decompressed sparse image is **not actually sparse on disk** if the
+  source had non-zero free blocks (it took the full ~30GB here) - delete
+  it once the card is written, the `.zst` has the same data.
+- The restore script and backup live in `backup_sdcard/`, which is
+  git-ignored (the backup is multi-GB); the script isn't part of the repo.
