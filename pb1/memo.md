@@ -1160,3 +1160,35 @@ Next priorities, in order:
       driver no longer matches `compatible = "spidev"`. The overlay now
       uses `"rohm,dh2228fv"`.
 
+
+## Finalization status (2026-11-21, end of session)
+
+Resume point for finishing PB1. Board access: `ssh pb_6ch` (hostname
+`pb6ch-light-desk`, kernel 6.18.53-bone55). The board pulls from GitHub;
+setup needs the user's sudo password once (`ssh -t pb_6ch ...`), and GPG
+commits need the user at the desktop for pinentry.
+
+- **Verified working on the board:** `setup_pb1.py` runs through after
+  items 20-21 (OLED pins moved off I2C2 to P1.20/P1.04, ehrpwm0 disabled
+  in the SPI1 overlay, SPI1 compatible `rohm,dh2228fv`); boot; SPI/APA102
+  (`/dev/spidev1.0`); 4 UART DMX universes; olad; ADC (re-plugged);
+  fader->OSC.
+- **Possibly not yet on the board:** commit 9252113 (encoder detection
+  fix: the counter is named `48300180.counter`, attribute
+  `function_available`, and needs `enable`=1). Until it is pulled,
+  `oled-ui.service` crash-loops.
+- **OLED not wired yet:** CS->P1.20, DATA->P1.04, CLK P1.29, DC P1.34,
+  RST P1.35.
+- **Still unverified:** OLED drawing, encoder direction, stand-alone
+  toggle, DMX fixture, power-pull reboot.
+- **Next session:** start with the "Final verification" checklist in
+  `pb1/setup.md` over ssh (counter sysfs names in
+  `rotary_encoder_test.py`, OLED draw, `oled-ui.service`, stand-alone
+  toggle, sACN/DMX/APA102, power-pull reboot). Run the lockdown
+  (`setup-readonly-root.sh`) only after all pass - it is deliberately
+  last.
+- **After every boot with new overlays** check
+  `dmesg | grep -i "already requested"` - a pinctrl conflict on gpio0
+  once left the board unbootable (item 21).
+- Paused because a show needed a PB2 for safe DMX output (PB2 =
+  `setup_pb2.py`, see `CLAUDE.md`).

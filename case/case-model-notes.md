@@ -1,7 +1,9 @@
 # Case model notes (FreeCAD)
 
-Working notes for `box/case_3mm.FCStd` (the case) and `light_desk_assembly.FCStd`
-(assembly with the purchased parts). State as of 2026-12-12. The `.FCStd` files are
+Working notes for `box/case_3mm.FCStd` (the case without joints),
+`box/case_3mm_fingerjoints.FCStd` (the same case with finger joints - the current
+state, a saveCopy of the former) and `light_desk_assembly.FCStd` (assembly with the
+purchased parts). State as of 2026-12-12. The `.FCStd` files are
 the source of truth; this file records the design intent and the non-obvious bits.
 
 ## Structure
@@ -62,14 +64,91 @@ the source of truth; this file records the design intent and the non-obvious bit
   is the encoder model's own offset (hard-coded). Bushing top ends 1.5 mm below the
   outer face, shaft top 12 mm above it - check against the knob.
 
+## Finger joints (`box/case_3mm_fingerjoints.FCStd`) - finished
+
+- Native parametric PartDesign, not the "Interlocking laser cut" addon (that makes
+  non-parametric snapshots; it was only used once to validate). All panels valid, no
+  overlaps, total volume equals the case without joints.
+- Driven by VarSet `fingerjoint_params` in `fingerjoint_Part` (`tab_width`, `pitch`,
+  `count_a/b`, `back_count_a/b`, `corner_count_a/b`, `narrow_width`, `hinge_count`,
+  `hinge_center_y` (numeric, datum-frame y), ...). Current values: tab_width 16,
+  pitch 56, counts 3/2, 1/1, 5/4, narrow 5. Master sketches `fj_*` live in
+  `fingerjoint_Body`; each panel body has SubShapeBinder -> Pad/Pocket -> LinearPattern.
+  Odd count on `_a`, even on `_b` gives the stagger.
+- Bottom and back <-> sides: tabs are 2*thickness and pass through the outer side
+  layer too (slots cut once in `side_base_Body`, the `side_right/left_Body` clones
+  inherit them).
+- Front and topback <-> sides: one narrow finger (3 mm, through `side_b` only), same
+  position on `_a` and `_b` (merged slot, no thin web).
+- Horizontal corners (bottom-back, bottom-front, back-topback): the vertical panel's
+  tabs go into the horizontal panel along x, visible on the outside (intended look).
+- Hinge: tabs built on `top_hinge_base_Body` (Pad 2*thickness + LinearPattern, the 4
+  hinge clones inherit them); pockets in `top_Body` / `top_b_Body` from
+  `fj_hinge_slots`; tabs end flush with the outer top face.
+- Also in this file: `top_a` has display-mounting head holes (Ø `mount_head_d`,
+  `top_display_head_Binder` + `top_display_head_Pocket`); the old `Pocket003` is
+  redundant but left in place.
+- Design rule: keep `pitch/2 - tab_width >= ~5 mm`; thin webs between offset a/b
+  fingers are brittle in soft poplar plywood. Prefer fewer, bigger fingers (easier
+  to glue).
+- Not done / dropped: front <-> `top_b` (front's sloped top edge meets the `top_b`
+  underside); plain `_a` side/bottom layers unchanged; no fit/kerf compensation
+  (nominal sizes) - check on the first cut.
+- Every parameter change recomputes slowly (links/assembly): change all values, then
+  recompute once (Ctrl+R).
+
+## Mounting hole grid in the bottom panel (`bottom_grid_Part`)
+
+- Purpose: stay flexible about what gets mounted on the bottom - a regular grid of
+  M3 holes through both bottom layers (`bottom_Body` and `bottom_b_Body`), same
+  positions on both.
+- `bottom_grid_params` VarSet: `hole_d` 3.3, `pitch` 20 (was 10; 504 holes made recompute slow), `margin` 12 (hole centers to
+  the panel edge), `center_x` 0, `center_y` (= `fingerjoint_params.center_y`),
+  `count_x` / `count_y` derived from the b outline (`rect_width`/`rect_height`) as
+  `floor((size - 2*margin)/pitch) + 1` (at 10 mm pitch: 28 x 18 = 504 holes; at 20 mm: 14 x 9 = 126).
+- One circle sketch `bottom_grid_hole` (first hole, lower left, placed from the counts)
+  in `bottom_grid_Body`; each panel has a SubShapeBinder -> Pocket (through all,
+  midplane) -> two-direction LinearPattern (`bottom_grid_a_*`, `bottom_grid_b_*`).
+  Same Binder/Pocket/Pattern structure as the button mount holes, but the grid is a
+  LinearPattern with `Direction2` instead of a points sketch: a points sketch would
+  need ~1000 constraints and a fixed hole count.
+- The Part sits at document root, not inside `base_dimensions`: adding it there made
+  every call time out (30 s) because the whole model recomputed.
+- Recomputing the pattern took ~7 s per panel at 10 mm pitch.
+
+## Modeling conventions
+
+- Shape changes go into the master sketches themselves, not extra pocket/notch layers
+  or booleans.
+- Sketches are attached (FlatFace/ObjectXY to `top_DatumPlane`, other sketches, origin
+  planes) with AttachmentOffset - not deactivated with a numeric Placement.
+- Link values by expression to named constraints (`<<top_hinge_outline>>.Constraints.hinge_cutout`)
+  and to `wall_thickness` / `material_thickness`; keep numbers out.
+- Separate parts get their own Body/Part. A `_b` copy of a sketch (`top_b_outline`,
+  `top_rotary_b`) beats binder-with-offset tricks.
+- Workflow: describe the intent, expect the user to refine in the GUI.
+
 ## Open / ideas
 
 - Cut the left column of 8 buttons (switch the points back to normal, add its board).
-- Finger joints (addon "Interlocking laser cut workbench").
+  Most button points are construction on purpose for now (only 6 live).
+- Fit: the front acrylic window and the joints have no clearance; verify against the
+  laser kerf with the first cut, then add a `fit` parameter if needed.
 - Snap board mounting holes to the real protoboard hole grid once the board is chosen.
 
 ## FreeCAD MCP quirks
 
+- Every `execute_code` call also runs a dry-run pass (objects may be missing: guard
+  with `if x is not None`, keep it idempotent). Limit is 30 s including both passes; a
+  timeout rolls everything back, so chunk the work. `doc.recompute()` is slow
+  (~3.5 s/feature): recompute only touched objects (`obj.recompute()`,
+  `body.recompute()`). Validation rejects null-shape objects. Look objects up by
+  Label (Names are `Body004` etc.).
+- SubShapeBinder across `App::Part`: `Support=(App::Part, 'Body.sketch.')`. A
+  LinearPattern direction along a sloped sketch: use an edge of the binder
+  (`(binder, ['Edge1'])`, set `Reversed` from the edge sign).
+- Deleting objects was blocked once by the permission classifier; it worked after
+  the user OK'd it.
 - A failed `execute_code` (or one where FreeCAD logs an error) is rolled back; hidden
   output can be recovered by writing results to a file and reading it.
 - Expressions on `AttachmentOffset` referencing freshly added VarSet properties
