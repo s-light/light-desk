@@ -116,6 +116,35 @@ the source of truth; this file records the design intent and the non-obvious bit
   every call time out (30 s) because the whole model recomputed.
 - Recomputing the pattern took ~7 s per panel at 10 mm pitch.
 
+## Panel export (`export_panels.py` -> `export/panels/*.svg`)
+
+- Headless, independent of the GUI session (the MCP `execute_code` timed out on the
+  935-object doc): `flatpak run --command=FreeCADCmd org.freecad.FreeCAD case/export_panels.py`.
+  Re-run after any model change; it rewrites `export/panels/*.svg`.
+- Files: `plywood_3mm_sheetN.svg` (3 mm poplar panels + levers, 600 x 400 sheets),
+  `acrylic_3mm.svg`, `boards_1mm.svg`, `<name>_template.svg`, `panels_report.txt`.
+  Nesting is shape-based, not bbox: each part's true outline (holes stay free, so small
+  parts may sit inside big cutouts) is rasterised on a 1 mm grid, dilated by the gap
+  (`GAP` 3 -> 3..4 mm real), and placed by FFT collision test in 4 orientations
+  (0/90/180/270). `TRIALS` random part orders x 3 placement rules (default 300, ~2.5 min;
+  `LIGHTDESK_TRIALS=40` for a quick run) - fewest sheets, then smallest used area on the
+  emptiest sheet. Plywood true area is ~114 % of one sheet, so 2 sheets is the minimum.
+  New files are written before stale ones are removed.
+  Real SVG lines/circles/arcs, 1 unit = 1 mm, one `<g id=body label>` per part.
+- Plywood/acrylic: largest planar face, outer side toward the viewer (no mirroring),
+  X axis = case X where possible. Templates (`side_base_Body`, `top_hinge_base_Body`) are
+  not in the list. No kerf compensation.
+- Boards: component-side face. Pin holes are derived, not drawn: switches from the switch
+  model's `Sketch_PinHoles` at every non-construction point of `button_positions`;
+  encoder from a slice of the Alps model at model z = -6 (5 pins + 2 side tabs, +0.15 mm
+  clearance) placed at the `top_rotary` origin. Board frame == `button_positions` frame
+  shifted along the panel normal, so no extra transform is needed.
+- Front markings (engraving): `export/panels/top_template.svg` has a locked outline layer
+  and a `markings` layer. Draw there in Inkscape (text -> path), save as
+  `case/markings/front_markings.svg`. The script merges that layer into the top panel
+  (red stroke) on every export, anchored to the panel's corner - nothing to redo.
+  If the outline/holes move, re-open the fresh template and adjust the marks.
+
 ## Modeling conventions
 
 - Shape changes go into the master sketches themselves, not extra pocket/notch layers
