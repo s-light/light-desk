@@ -23,15 +23,16 @@
      inkscape:pagecheckerboard="false"
      inkscape:deskcolor="#505050"
      inkscape:document-units="mm"
-     inkscape:zoom="0.52863679"
-     inkscape:cx="1146.3447"
-     inkscape:cy="1185.1237"
+     inkscape:zoom="3.2268281"
+     inkscape:cx="2040.7037"
+     inkscape:cy="734.62234"
      inkscape:window-width="3072"
      inkscape:window-height="1659"
      inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="1"
-     inkscape:current-layer="svg1061" />
+     inkscape:current-layer="top_Body_marks"
+     showgrid="false" />
   <g
      id="bottom_Body"
      style="fill:none;stroke:#000000;stroke-width:0.1"
@@ -2322,56 +2323,32 @@
       <g
          id="g86"
          style="fill:#000000;fill-opacity:1;stroke:none">
-        <text
-           xml:space="preserve"
-           style="font-weight:bold;font-size:4.99999px;line-height:1.3;font-family:Overlock;-inkscape-font-specification:'Overlock Bold';text-align:center;letter-spacing:0.264583px;writing-mode:lr-tb;direction:ltr;text-anchor:middle;fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.2;stroke-linejoin:bevel;paint-order:markers stroke fill"
-           x="199.32384"
-           y="162.44168"
-           id="text86"><tspan
-             sodipodi:role="line"
-             id="tspan86"
-             style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2"
-             x="199.45613"
-             y="162.44168">Play</tspan></text>
-        <text
-           xml:space="preserve"
-           style="font-weight:bold;font-size:4.99999px;line-height:1.3;font-family:Overlock;-inkscape-font-specification:'Overlock Bold';text-align:center;letter-spacing:0.264583px;writing-mode:lr-tb;direction:ltr;text-anchor:middle;fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.2;stroke-linejoin:bevel;paint-order:markers stroke fill"
-           x="216.36771"
-           y="162.44168"
-           id="text86-6"><tspan
-             sodipodi:role="line"
-             id="tspan86-7"
-             style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2"
-             x="216.5"
-             y="162.44168">Stop</tspan></text>
-        <text
-           xml:space="preserve"
-           style="font-weight:bold;font-size:4.99999px;line-height:1.3;font-family:Overlock;-inkscape-font-specification:'Overlock Bold';text-align:center;letter-spacing:0.264583px;writing-mode:lr-tb;direction:ltr;text-anchor:middle;fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.2;stroke-linejoin:bevel;paint-order:markers stroke fill"
-           x="233.36771"
-           y="162.44168"
-           id="text86-3"><tspan
-             sodipodi:role="line"
-             id="tspan86-5"
-             style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2"
-             x="233.5"
-             y="162.44168">←</tspan></text>
-        <text
-           xml:space="preserve"
-           style="font-weight:bold;font-size:4.99999px;line-height:1.3;font-family:Overlock;-inkscape-font-specification:'Overlock Bold';text-align:center;letter-spacing:0.264583px;writing-mode:lr-tb;direction:ltr;text-anchor:middle;fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.2;stroke-linejoin:bevel;paint-order:markers stroke fill"
-           x="250.36771"
-           y="162.44168"
-           id="text86-2"><tspan
-             sodipodi:role="line"
-             id="tspan86-9"
-             style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.2"
-             x="250.5"
-             y="162.44168">→</tspan></text>
+        <path
+           d="m 195.97947,160.88168 q 0.285,0 0.445,-0.18 0.16,-0.185 0.16,-0.49499 0,-0.425 -0.18,-0.585 -0.18,-0.16 -0.56,-0.16 -0.105,0 -0.305,0.02 0.02,0.27 0.02,0.92999 v 0.385 q 0.165,0.085 0.42,0.085 z m -0.945,0.405 v -0.99999 q 0,-0.69 -0.065,-1.15 0.385,-0.06 0.78,-0.06 1.405,0 1.405,1.105 0,0.53499 -0.305,0.81499 -0.3,0.28 -0.71,0.28 -0.335,0 -0.58,-0.16 v 0.345 q 0,0.65 0.095,0.955 -0.12,0.04 -0.305,0.04 -0.195,0 -0.26,-0.065 -0.065,-0.065 -0.065,-0.22 0,-0.08 0.005,-0.395 0.005,-0.315 0.005,-0.49 z m 2.98458,-2.55999 q 0.355,0 0.355,0.275 0,0.03 -0.015,0.235 -0.015,0.2 -0.03,0.58 -0.01,0.38 -0.01,0.84499 0,0.96 0.02,1.235 0.02,0.275 0.115,0.5 -0.145,0.065 -0.295,0.065 -0.215,0 -0.29,-0.09 -0.075,-0.095 -0.075,-0.315 0.01,-0.94 0.01,-1.38 0,-1.51499 -0.045,-1.92499 0.14,-0.025 0.26,-0.025 z m 2.46957,2.99999 q 0,-0.23 0.01,-0.355 -0.14999,0.02 -0.21999,0.03 -0.065,0.01 -0.18,0.03 -0.115,0.02 -0.17,0.045 -0.05,0.025 -0.11,0.06 -0.06,0.035 -0.085,0.09 -0.025,0.05 -0.025,0.12 0,0.2 0.1,0.295 0.1,0.095 0.255,0.095 0.255,0 0.43499,-0.19 -0.01,-0.065 -0.01,-0.22 z m 0.02,-0.66 q 0,-0.17 -0.01,-0.26 -0.005,-0.09 -0.04,-0.205 -0.03,-0.115 -0.10999,-0.165 -0.075,-0.055 -0.205,-0.055 -0.165,0 -0.315,0.10999 -0.145,0.105 -0.21,0.295 -0.445,-0.005 -0.445,-0.265 0,-0.21499 0.3,-0.35999 0.305,-0.145 0.69,-0.145 0.45999,0 0.66999,0.19 0.215,0.19 0.215,0.67999 0,0.015 -0.005,0.235 -0.005,0.22 -0.005,0.43 0,0.57 0.095,0.855 -0.145,0.055 -0.285,0.055 -0.28,0 -0.335,-0.23 -0.29999,0.26 -0.67499,0.26 -0.29,0 -0.485,-0.18 -0.19,-0.18 -0.19,-0.53 0,-0.28 0.12,-0.415 0.12,-0.135 0.32,-0.2 0.3,-0.095 0.90499,-0.1 z m 1.63459,2.625 q -0.1,0 -0.195,-0.075 -0.09,-0.075 -0.15,-0.19 0.14,-0.095 0.365,-0.355 0.225,-0.26 0.43,-0.6 -0.185,-0.615 -0.48,-1.34 -0.29,-0.725 -0.485,-0.91999 0.245,-0.17 0.395,-0.17 0.19,0 0.27,0.17 0.11,0.22999 0.305,0.71499 0.195,0.48 0.325,0.905 0.17,-0.42 0.28,-0.885 0.11,-0.465 0.11,-0.74999 0,-0.09 -0.01,-0.15 0.115,-0.03 0.255,-0.03 0.27,0 0.27,0.21 0,0.22999 -0.18,0.79499 -0.18,0.565 -0.425,1.095 -0.45,0.975 -0.825,1.44 -0.11,0.135 -0.255,0.135 z"
+           id="text86"
+           style="font-weight:bold;font-size:4.99999px;line-height:1.3;font-family:Overlock;-inkscape-font-specification:'Overlock Bold';text-align:center;letter-spacing:0.264583px;text-anchor:middle;fill-rule:evenodd;stroke-width:0.2;stroke-linejoin:bevel;paint-order:markers stroke fill"
+           aria-label="Play" />
+        <path
+           d="m 213.10834,159.90169 q -0.075,-0.19 -0.28,-0.315 -0.205,-0.125 -0.425,-0.125 -0.255,0 -0.43,0.125 -0.17,0.125 -0.17,0.37 0,0.15 0.095,0.255 0.095,0.1 0.245,0.16 0.155,0.055 0.335,0.10499 0.185,0.05 0.365,0.115 0.185,0.065 0.335,0.155 0.155,0.09 0.25,0.26 0.095,0.17 0.095,0.405 0,0.295 -0.1,0.515 -0.1,0.215 -0.28,0.335 -0.175,0.12 -0.38,0.175 -0.205,0.055 -0.445,0.055 -0.415,0 -0.74,-0.15 -0.32,-0.15 -0.32,-0.355 0,-0.205 0.29,-0.34 0.1,0.19 0.345,0.32 0.245,0.13 0.495,0.13 0.29,0 0.48,-0.13 0.195,-0.135 0.195,-0.405 0,-0.16 -0.13,-0.27 -0.125,-0.11 -0.315,-0.165 -0.19,-0.055 -0.415,-0.135 -0.225,-0.085 -0.415,-0.18 -0.19,-0.1 -0.32,-0.305 -0.125,-0.20499 -0.125,-0.49499 0,-0.445 0.335,-0.69 0.335,-0.245 0.83,-0.245 0.21,0 0.42,0.055 0.21,0.05 0.365,0.17 0.155,0.115 0.155,0.27 0,0.26 -0.34,0.33 z m 1.11457,0.17 q 0.045,-0.005 0.225,-0.005 -0.01,-0.295 -0.03,-0.505 0.105,-0.02 0.245,-0.02 0.345,0 0.345,0.185 0,0.12 -0.015,0.345 0.54,0 0.75,-0.03 0.03,0.055 0.03,0.155 0,0.135 -0.06,0.185 -0.06,0.045 -0.19,0.05 -0.15,0.005 -0.54,0.005 -0.01,0.47 -0.01,1.015 0,0.16 0.01,0.265 0.01,0.105 0.045,0.21 0.035,0.105 0.105,0.16 0.07,0.05 0.18,0.05 0.155,0 0.32,-0.175 0.13,0.145 0.13,0.245 0,0.145 -0.15,0.215 -0.145,0.07 -0.33,0.07 -0.835,0 -0.835,-0.91 0,-0.235 0,-0.65 0.005,-0.42 0.005,-0.5 -0.32,0.02 -0.455,0.04 -0.02,-0.055 -0.02,-0.16499 0,-0.13 0.055,-0.175 0.06,-0.045 0.19,-0.06 z m 3.79458,1.24499 q 0,-0.4 -0.17,-0.665 -0.165,-0.26999 -0.45,-0.26999 -0.29,0 -0.45,0.21999 -0.16,0.22 -0.16,0.585 0,0.405 0.16,0.67 0.165,0.265 0.45,0.265 0.295,0 0.455,-0.22 0.165,-0.22 0.165,-0.585 z m -0.62,1.175 q -0.52,0 -0.84,-0.335 -0.315,-0.34 -0.315,-0.905 0,-0.565 0.315,-0.89999 0.32,-0.335 0.84,-0.335 0.525,0 0.845,0.335 0.32,0.33499 0.32,0.89999 0,0.565 -0.32,0.905 -0.32,0.335 -0.845,0.335 z m 3.02458,-2.10999 q -0.28,0 -0.545,0.21999 0.01,1.23 0.01,1.385 0.195,0.135 0.49,0.135 0.19,0 0.32,-0.145 0.13,-0.145 0.18,-0.345 0.055,-0.205 0.055,-0.445 0,-0.415 -0.145,-0.61 -0.14,-0.19499 -0.365,-0.19499 z m -0.56,-0.07 q 0.365,-0.295 0.745,-0.295 0.385,0 0.625,0.27 0.245,0.26999 0.245,0.82999 0,0.575 -0.28,0.975 -0.28,0.4 -0.805,0.4 -0.265,0 -0.515,-0.14 0,1.01 0.1,1.3 -0.15,0.05 -0.285,0.05 -0.2,0 -0.27,-0.07 -0.07,-0.065 -0.07,-0.225 0,-0.375 0.005,-1.165 0.01,-0.79 0.01,-1.05 0,-0.81499 -0.095,-1.08499 0.125,-0.055 0.28,-0.055 0.29,0 0.31,0.26 z"
+           id="text86-6"
+           style="font-weight:bold;font-size:4.99999px;line-height:1.3;font-family:Overlock;-inkscape-font-specification:'Overlock Bold';text-align:center;letter-spacing:0.264583px;text-anchor:middle;fill-rule:evenodd;stroke-width:0.2;stroke-linejoin:bevel;paint-order:markers stroke fill"
+           aria-label="Stop" />
+        <path
+           d="m 231.51712,161.0452 v -0.3418 l 0.95947,-0.95947 0.35401,0.35401 -0.4834,0.48339 h 2.82958 v 0.58594 h -2.82958 l 0.4834,0.4834 -0.35401,0.354 z"
+           id="text86-3"
+           style="font-weight:bold;font-size:4.99999px;line-height:1.3;font-family:Overlock;-inkscape-font-specification:'Overlock Bold';text-align:center;letter-spacing:0.264583px;text-anchor:middle;fill-rule:evenodd;stroke-width:0.2;stroke-linejoin:bevel;paint-order:markers stroke fill"
+           aria-label="←" />
+        <path
+           d="m 252.21829,160.7034 v 0.3418 l -0.95947,0.95947 -0.35401,-0.354 0.4834,-0.4834 h -2.82958 v -0.58594 h 2.82958 l -0.4834,-0.48339 0.35401,-0.35401 z"
+           id="text86-2"
+           style="font-weight:bold;font-size:4.99999px;line-height:1.3;font-family:Overlock;-inkscape-font-specification:'Overlock Bold';text-align:center;letter-spacing:0.264583px;text-anchor:middle;fill-rule:evenodd;stroke-width:0.2;stroke-linejoin:bevel;paint-order:markers stroke fill"
+           aria-label="→" />
       </g>
     </g>
   </g>
   <g
      id="back_Body"
-     transform="translate(312.5665,274.06237)"
+     transform="translate(307.2748,271.41652)"
      style="fill:none;stroke:#000000;stroke-width:0.1">
     <path
        d="M 8,70 V 45"
@@ -2847,7 +2824,7 @@
   </g>
   <g
      id="side_left_b_Body"
-     transform="translate(504.16473,461.19586)"
+     transform="rotate(-90,504.58678,92.767763)"
      style="fill:none;stroke:#000000;stroke-width:0.1">
     <path
        d="M 52,0 V 4"
@@ -2968,7 +2945,7 @@
   </g>
   <g
      id="side_right_b_Body"
-     transform="translate(301.82908,485.93327)"
+     transform="rotate(-90,465.57108,130.37497)"
      style="fill:none;stroke:#000000;stroke-width:0.1">
     <path
        d="M 164,74 V 70"
@@ -3089,7 +3066,7 @@
   </g>
   <g
      id="side_left_Body"
-     transform="rotate(180,352.08249,281.53957)"
+     transform="rotate(90,58.174002,455.52829)"
      style="fill:none;stroke:#000000;stroke-width:0.1">
     <path
        d="M 52,0 V 4"
@@ -3186,7 +3163,7 @@
   </g>
   <g
      id="side_right_Body"
-     transform="rotate(180,249.4729,266.92453)"
+     transform="rotate(90,-7.7036993,389.14569)"
      style="fill:none;stroke:#000000;stroke-width:0.1">
     <path
        d="M 164,74 V 70"
@@ -3283,7 +3260,7 @@
   </g>
   <g
      id="back_connector_panel_Body"
-     transform="translate(298.79968,405.92093)"
+     transform="rotate(-90,601.57088,-7.9420276)"
      style="fill:none;stroke:#000000;stroke-width:0.1">
     <path
        d="M 0,52 V 0"
@@ -3343,16 +3320,6 @@
        r="1.55"
        id="circle810" />
     <circle
-       cx="82"
-       cy="23.5"
-       r="11.8"
-       id="circle811" />
-    <circle
-       cx="111"
-       cy="23.5"
-       r="11.8"
-       id="circle812" />
-    <circle
        cx="33.5"
        cy="35.5"
        r="1.55"
@@ -3403,16 +3370,6 @@
        r="1.55"
        id="circle822" />
     <circle
-       cx="140"
-       cy="23.5"
-       r="11.8"
-       id="circle823" />
-    <circle
-       cx="169"
-       cy="23.5"
-       r="11.8"
-       id="circle824" />
-    <circle
        cx="188.5"
        cy="11.5"
        r="1.55"
@@ -3427,16 +3384,15 @@
        cy="4"
        r="1.6"
        id="circle827" />
-    <circle
-       cx="198"
-       cy="23.5"
-       r="11.8"
-       id="circle828" />
-    <circle
-       cx="227"
-       cy="23.5"
-       r="11.8"
-       id="circle829" />
+    <path
+       id="circle829-6"
+       d="M 209.75742,22.500375 C 209.23817,16.393012 204.1294,11.700084 198,11.7 c -6.1294,8.4e-5 -11.23817,4.693012 -11.75742,10.800375 m 0,1.999878 c 0.5195,6.107158 5.62821,10.799795 11.75742,10.799857 6.12921,-6.2e-5 11.23792,-4.692699 11.75742,-10.799857"
+       sodipodi:nodetypes="ccccsc"
+       style="fill:none;stroke:#000000;stroke-width:0.1" />
+    <path
+       id="circle829"
+       d="m 238.75749,22.500195 c -0.51925,-6.107363 -5.62802,-10.800291 -11.75742,-10.800375 -6.1294,8.4e-5 -11.23817,4.693012 -11.75742,10.800375 m 0,1.999878 c 0.5195,6.107158 5.62821,10.799795 11.75742,10.799857 6.12921,-6.2e-5 11.23792,-4.692699 11.75742,-10.799857"
+       sodipodi:nodetypes="ccccsc" />
     <circle
        cx="149.5"
        cy="35.5"
@@ -3467,10 +3423,30 @@
        cy="46"
        r="1.6"
        id="circle835" />
+    <path
+       id="circle829-5"
+       d="M 180.75742,22.500375 C 180.23817,16.393012 175.1294,11.700084 169,11.7 c -6.1294,8.4e-5 -11.23817,4.693012 -11.75742,10.800375 m 0,1.999878 c 0.5195,6.107158 5.62821,10.799795 11.75742,10.799857 6.12921,-6.2e-5 11.23792,-4.692699 11.75742,-10.799857"
+       sodipodi:nodetypes="ccccsc"
+       style="fill:none;stroke:#000000;stroke-width:0.1" />
+    <path
+       id="circle829-56"
+       d="M 151.75742,22.50032 C 151.23817,16.392957 146.1294,11.700029 140,11.699945 c -6.1294,8.4e-5 -11.23817,4.693012 -11.75742,10.800375 m 0,1.999878 c 0.5195,6.107158 5.62821,10.799795 11.75742,10.799857 6.12921,-6.2e-5 11.23792,-4.692699 11.75742,-10.799857"
+       sodipodi:nodetypes="ccccsc"
+       style="fill:none;stroke:#000000;stroke-width:0.1" />
+    <path
+       id="circle829-9"
+       d="M 122.75742,22.500265 C 122.23817,16.392902 117.1294,11.699974 111,11.69989 c -6.1294,8.4e-5 -11.23817,4.693012 -11.75742,10.800375 m 0,1.999878 C 99.76208,30.607301 104.87079,35.299938 111,35.3 c 6.12921,-6.2e-5 11.23792,-4.692699 11.75742,-10.799857"
+       sodipodi:nodetypes="ccccsc"
+       style="fill:none;stroke:#000000;stroke-width:0.1" />
+    <path
+       id="circle829-2"
+       d="M 93.75742,22.500265 C 93.23817,16.392902 88.1294,11.699974 82,11.69989 c -6.1294,8.4e-5 -11.23817,4.693012 -11.75742,10.800375 m 0,1.999878 C 70.76208,30.607301 75.87079,35.299938 82,35.3 c 6.12921,-6.2e-5 11.23792,-4.692699 11.75742,-10.799857"
+       sodipodi:nodetypes="ccccsc"
+       style="fill:none;stroke:#000000;stroke-width:0.1" />
   </g>
   <g
      id="topback_Body"
-     transform="translate(308.85792,351.61672)"
+     transform="translate(306.74124,346.85419)"
      style="fill:none;stroke:#000000;stroke-width:0.1">
     <path
        d="M 30,0 V 4"
@@ -3619,7 +3595,7 @@
   </g>
   <g
      id="front_Body"
-     transform="rotate(180,304.51905,192.43328)"
+     transform="rotate(180,303.46073,188.72916)"
      style="fill:none;stroke:#000000;stroke-width:0.1">
     <path
        d="M 296,4 H 270"
@@ -3720,7 +3696,7 @@
   </g>
   <g
      id="buttons_spacer_grid_Body"
-     transform="translate(556.29381,408.27913)"
+     transform="translate(520.15352,547.37404)"
      style="fill:none;stroke:#000000;stroke-width:0.1">
     <path
        d="M 0,44 H 78"
@@ -3777,7 +3753,7 @@
   </g>
   <g
      id="front_b_Body"
-     transform="translate(308.67936,383.07496)"
+     transform="translate(306.56268,375.66658)"
      style="fill:none;stroke:#000000;stroke-width:0.1">
     <path
        d="M 4,4 H 58"
@@ -4006,7 +3982,7 @@
   </g>
   <g
      id="top_hinge_left_Body"
-     transform="translate(334.83129,291.91231)"
+     transform="translate(334.83129,289.26646)"
      style="fill:none;stroke:#000000;stroke-width:0.1">
     <path
        d="m 0.0037,9.0423 2e-4,1"
@@ -4076,7 +4052,7 @@
   </g>
   <g
      id="top_hinge_left_b_Body"
-     transform="rotate(180,261.36318,161.35855)"
+     transform="rotate(180,261.36318,160.03565)"
      style="fill:none;stroke:#000000;stroke-width:0.1">
     <path
        d="m 0.0037,9.0423 2e-4,1"
@@ -4146,7 +4122,7 @@
   </g>
   <g
      id="topback_b_Body"
-     transform="translate(309.23743,396.71648)"
+     transform="translate(307.12075,387.72059)"
      style="fill:none;stroke:#000000;stroke-width:0.1">
     <path
        d="M 4,7 H 296"
@@ -4236,7 +4212,7 @@
   </g>
   <g
      id="label_lever_right_Body"
-     transform="rotate(90,129.84811,422.92525)"
+     transform="rotate(90,131.17101,421.60235)"
      style="fill:none;stroke:#000000;stroke-width:0.1">
     <path
        d="M 16.7565,20 H 6.7939"
@@ -4277,5 +4253,183 @@
        cy="16.7565"
        r="1.65"
        id="circle1061" />
+  </g>
+  <g
+     id="display_mounting_plate"
+     style="fill:none;stroke:#000000;stroke-width:0.1"
+     transform="rotate(90,102.75562,499.6)">
+    <path
+       d="M 0,0 V 86"
+       id="path69" />
+    <path
+       d="M 70.2,0 H 0"
+       id="path70" />
+    <path
+       d="M 0,86 H 70.2"
+       id="path71" />
+    <path
+       d="M 70.2,86 V 0"
+       id="path72" />
+    <circle
+       cx="5.0999999"
+       cy="72.900002"
+       r="1.6"
+       id="circle194" />
+    <circle
+       cx="14.6"
+       cy="72.900002"
+       r="1.45"
+       id="circle195" />
+    <circle
+       cx="55.599998"
+       cy="72.900002"
+       r="1.45"
+       id="circle196" />
+    <circle
+       cx="65.099998"
+       cy="72.900002"
+       r="1.6"
+       id="circle197" />
+    <path
+       d="m 19.1,18 a 2,2 0 0 0 -2,2"
+       id="path245" />
+    <path
+       d="m 19.1,18 h 4"
+       id="path246" />
+    <path
+       d="M 17.1,20 V 66"
+       id="path247" />
+    <path
+       d="m 23.1,18 a 2,2 0 0 0 2,-2"
+       id="path248" />
+    <path
+       d="m 17.1,66 a 2,2 0 0 0 2,2"
+       id="path249" />
+    <path
+       d="m 25.1,9 v 7"
+       id="path250" />
+    <path
+       d="m 19.1,68 h 3"
+       id="path251" />
+    <path
+       d="m 27.1,7 a 2,2 0 0 0 -2,2"
+       id="path252" />
+    <path
+       d="m 24.1,70 a 2,2 0 0 0 -2,-2"
+       id="path253" />
+    <path
+       d="m 43.1,7 h -16"
+       id="path254" />
+    <path
+       d="m 24.1,70 v 6"
+       id="path255" />
+    <path
+       d="m 45.1,9 a 2,2 0 0 0 -2,-2"
+       id="path256" />
+    <path
+       d="m 24.1,76 a 2,2 0 0 0 2,2"
+       id="path257" />
+    <path
+       d="M 45.1,16 V 9"
+       id="path258" />
+    <path
+       d="m 26.1,78 h 18"
+       id="path259" />
+    <path
+       d="m 45.1,16 a 2,2 0 0 0 2,2"
+       id="path260" />
+    <path
+       d="m 44.1,78 a 2,2 0 0 0 2,-2"
+       id="path261" />
+    <path
+       d="m 51.1,18 h -4"
+       id="path262" />
+    <path
+       d="m 46.1,70 v 6"
+       id="path263" />
+    <path
+       d="m 53.1,20 a 2,2 0 0 0 -2,-2"
+       id="path264" />
+    <path
+       d="m 48.1,68 a 2,2 0 0 0 -2,2"
+       id="path265" />
+    <path
+       d="M 53.1,66 V 20"
+       id="path266" />
+    <path
+       d="m 48.1,68 h 3"
+       id="path267" />
+    <path
+       d="m 51.1,68 a 2,2 0 0 0 2,-2"
+       id="path268" />
+    <circle
+       cx="5.0999999"
+       cy="12.9"
+       r="1.6"
+       id="circle370" />
+    <circle
+       cx="14.6"
+       cy="12.9"
+       r="1.45"
+       id="circle371" />
+    <circle
+       cx="55.599998"
+       cy="12.9"
+       r="1.45"
+       id="circle372" />
+    <circle
+       cx="65.099998"
+       cy="12.9"
+       r="1.6"
+       id="circle373" />
+  </g>
+  <g
+     id="display_spacer"
+     style="fill:none;stroke:#000000;stroke-width:0.1"
+     transform="rotate(90,65.755628,536.601)">
+    <path
+       d="M 0,86 V 0"
+       id="path401" />
+    <path
+       d="M 70.2,86 H 0"
+       id="path402" />
+    <path
+       d="M 0,0 H 70.2"
+       id="path403" />
+    <path
+       d="M 70.2,0 V 86"
+       id="path404" />
+    <circle
+       cx="5.0999999"
+       cy="13.1"
+       r="1.6"
+       id="circle411" />
+    <circle
+       cx="65.099998"
+       cy="13.1"
+       r="1.6"
+       id="circle412" />
+    <path
+       d="M 10,78 V 8"
+       id="path422" />
+    <path
+       d="M 10,8 H 60.2"
+       id="path423" />
+    <path
+       d="M 60.2,8 V 78"
+       id="path476" />
+    <path
+       d="M 60.2,78 H 10"
+       id="path477" />
+    <circle
+       cx="5.0999999"
+       cy="73.099998"
+       r="1.6"
+       id="circle487" />
+    <circle
+       cx="65.099998"
+       cy="73.099998"
+       r="1.6"
+       id="circle488" />
   </g>
 </svg>

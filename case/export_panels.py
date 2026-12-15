@@ -45,6 +45,11 @@ MODEL = os.path.join(HERE, "box", "case_4mm_fingerjoints.FCStd")
 SWITCH_MODEL = os.path.join(HERE, "manufacture_models", "ITT DT6R SPST Momentary Key Switches.FCStd")
 ENCODER_MODEL = os.path.join(HERE, "manufacture_models", "Alps_rotary.FCStd")
 EXPORT_DIR = os.path.join(HERE, "export")
+DISPLAY_MODEL = os.path.join(HERE, "manufacture_models", "2.8inch Capacitive Touch LCD",
+                             "2_8inch-capacitive-touch-lcd.FCStd")
+# display mounting parts per material thickness: id in the SVG -> body label in DISPLAY_MODEL
+DISPLAY_PARTS = {"4mm": {"display_mounting_plate": "mounting_plate_3mm001",  # 4 mm despite its label
+                         "display_spacer": "mounting_spacer_4mm"}}
 MARK_DIR = os.path.join(HERE, "markings")
 
 SHEET_W, SHEET_H = 1200.0, 600.0  # mm, plywood panel of the laser service
@@ -455,6 +460,17 @@ def main():
     parts = {}
     for b in ply + acr:
         parts[b.Label] = flat_plate(b, center)
+    display = DISPLAY_PARTS.get(thickness, {})
+    if not display:
+        missing.append("display mounting parts for " + thickness)
+    lcd = FreeCAD.openDocument(DISPLAY_MODEL)
+    for name, label in display.items():
+        b = body_by_label(lcd, label)
+        if b is None:
+            missing.append(label)
+        else:
+            parts[name] = flat_plate(b, global_shape(b).BoundBox.Center)
+    ply_ids = [b.Label for b in ply] + [n for n in display if n in parts]
     holes = board_holes(doc, brd)
     for b in brd:
         parts[b.Label] = flat_board(b, holes[b.Label])
@@ -465,8 +481,8 @@ def main():
 
     report.append("%-28s %8s %8s %6s" % ("part", "w mm", "h mm", "edges"))
 
-    sheets = nest([(b.Label, parts[b.Label]) for b in ply], SHEET_W, SHEET_H)
-    area = sum(parts[b.Label]["w"] * parts[b.Label]["h"] for b in ply)
+    sheets = nest([(n, parts[n]) for n in ply_ids], SHEET_W, SHEET_H)
+    area = sum(parts[n]["w"] * parts[n]["h"] for n in ply_ids)
     for i, sh in enumerate(sheets, 1):
         write_sheet(os.path.join(out_dir, ply_name + "%d.svg" % i), sh, SHEET_W, SHEET_H)
         used = sum(p["w"] * p["h"] for _, p, _, _, _ in sh)
