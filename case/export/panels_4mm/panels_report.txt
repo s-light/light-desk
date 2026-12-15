@@ -1,0 +1,38 @@
+part                             w mm     h mm  edges
+
+plywood_4mm_auto_sheet1.svg (1200 x 600; material 39 % of the sheet, 39 % of the used 1192 x 599 mm)
+  bottom_Body                     308.0    200.0    194
+  bottom_b_Body                   308.0    192.0    178  rot 90
+  top_b_Body                      292.0    194.0     86
+  top_Body                        292.0    194.0     97
+  back_Body                       308.0     74.0     73  rot 90
+  back_b_Body                     308.0     70.0     65
+  side_left_b_Body                200.0     74.0     38
+  side_right_b_Body               200.0     74.0     38
+  side_left_Body                  200.0     74.0     30  rot 180
+  side_right_Body                 200.0     74.0     30  rot 90
+  back_connector_panel_Body       254.0     52.0     38
+  topback_Body                    300.0     15.0     48
+  front_Body                      300.0     14.2     32  rot 180
+  buttons_spacer_grid_Body         78.0     44.0     12
+  front_b_Body                    300.0     11.0     28  rot 180
+  top_hinge_right_Body             18.0    181.9     21
+  top_hinge_right_b_Body           18.0    181.9     21  rot 90
+  top_hinge_left_Body             181.9     18.0     21
+  top_hinge_left_b_Body           181.9     18.0     21  rot 180
+  topback_b_Body                  300.0      7.0     12
+  buttons_spacer_rotary_Body       19.0     72.3     12  rot 90
+  label_lever_right_Body           26.8     20.0      5  rot 90
+  label_lever_left_Body            20.0     26.8      5  rot 90
+
+acrylic_3mm.svg
+  label_front_acrylic_Body        172.0     34.0     14
+  label_back_acrylic_Body         134.0     28.0      4
+
+boards_1mm.svg
+  buttons_board_grid_Body          78.0     44.0     24
+  buttons_board_rotary_Body        19.0     72.3     42
+
+top_template.svg -> draw on layer 'markings', save as markings/front_markings.svg (in use)
+
+plywood bbox area 383958 mm2 on 1 sheet(s)

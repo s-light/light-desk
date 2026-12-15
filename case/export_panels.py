@@ -6,9 +6,11 @@ needed:
 
     flatpak run --command=FreeCADCmd org.freecad.FreeCAD case/export_panels.py
 
-Output (case/export/panels/), 1 user unit = 1 mm, stroke-only, one <g id=body>
-per part:
-  plywood_3mm_sheetN.svg  3 mm poplar panels + levers, nested on SHEET_W x SHEET_H
+Output (case/export/panels_<T>mm/, T = material_thickness of the model),
+1 user unit = 1 mm, stroke-only, one <g id=body> per part:
+  plywood_<T>mm_auto_sheetN.svg  poplar panels, button spacers + levers, nested on
+                          SHEET_W x SHEET_H (copy before hand-nesting: the
+                          "auto" files are rewritten on every run, nothing else is)
   acrylic_3mm.svg         front/back label acrylic
   boards_1mm.svg          protoboards (1 mm wood) incl. pin holes of the
                           buttons (from the switch model's Sketch_PinHoles) and
@@ -39,16 +41,17 @@ import Part
 
 V = FreeCAD.Vector
 HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else "/home/stefan/mydata/github/light-desk/case"
-MODEL = os.path.join(HERE, "box", "case_3mm_fingerjoints.FCStd")
+MODEL = os.path.join(HERE, "box", "case_4mm_fingerjoints.FCStd")
 SWITCH_MODEL = os.path.join(HERE, "manufacture_models", "ITT DT6R SPST Momentary Key Switches.FCStd")
 ENCODER_MODEL = os.path.join(HERE, "manufacture_models", "Alps_rotary.FCStd")
-OUT_DIR = os.path.join(HERE, "export", "panels")
+EXPORT_DIR = os.path.join(HERE, "export")
 MARK_DIR = os.path.join(HERE, "markings")
 
-SHEET_W, SHEET_H = 600.0, 400.0   # mm, plywood sheet
+SHEET_W, SHEET_H = 1200.0, 600.0  # mm, plywood panel of the laser service
+SMALL_W, SMALL_H = 600.0, 400.0   # mm, acrylic and board sheets
 MARGIN = 3.0                      # mm, sheet edge to parts
 GAP = 3.0                         # mm between parts (outlines, 1 mm grid -> 3..4 mm in practice)
-TRIALS = int(os.environ.get("LIGHTDESK_TRIALS", 300))                      # nesting search runs (more = tighter, slower)
+TRIALS = int(os.environ.get("LIGHTDESK_TRIALS", 1))  # 1 = one quick pass (sheets get sorted by hand); ~300 = search for tight nesting
 ENC_SLICE_Z = -6.0                # model z where the encoder pins/tabs are sliced (board plane is z=-3.6)
 ENC_CLEARANCE = 0.15              # mm per side around encoder pins/tabs
 # body label -> file in MARK_DIR; label of the SVG layer holding the marks
@@ -67,6 +70,7 @@ PLYWOOD = [
     "top_hinge_left_Body", "top_hinge_right_Body",
     "top_hinge_left_b_Body", "top_hinge_right_b_Body",
     "label_lever_left_Body", "label_lever_right_Body",
+    "buttons_spacer_grid_Body", "buttons_spacer_rotary_Body",
 ]
 ACRYLIC = ["label_front_acrylic_Body", "label_back_acrylic_Body"]
 BOARDS = ["buttons_board_grid_Body", "buttons_board_rotary_Body"]
@@ -427,8 +431,11 @@ def write_template(path, label, p):
 def main():
     global START
     START = time.time() - 1
-    os.makedirs(OUT_DIR, exist_ok=True)
     doc = FreeCAD.openDocument(MODEL)
+    thickness = "%gmm" % doc.getObjectsByLabel("base")[0].get("material_thickness").Value
+    out_dir = os.path.join(EXPORT_DIR, "panels_" + thickness)
+    ply_name = "plywood_%s_auto_sheet" % thickness
+    os.makedirs(out_dir, exist_ok=True)
     report, missing = [], []
 
     def collect(labels):
@@ -461,28 +468,28 @@ def main():
     sheets = nest([(b.Label, parts[b.Label]) for b in ply], SHEET_W, SHEET_H)
     area = sum(parts[b.Label]["w"] * parts[b.Label]["h"] for b in ply)
     for i, sh in enumerate(sheets, 1):
-        write_sheet(os.path.join(OUT_DIR, "plywood_3mm_sheet%d.svg" % i), sh, SHEET_W, SHEET_H)
+        write_sheet(os.path.join(out_dir, ply_name + "%d.svg" % i), sh, SHEET_W, SHEET_H)
         used = sum(p["w"] * p["h"] for _, p, _, _, _ in sh)
         report.append("")
         ew, eh = extent(sh)
         true = sum(p["area"] for _, p, _, _, _ in sh)
-        report.append("plywood_3mm_sheet%d.svg (%.0f x %.0f; material %.0f %% of the sheet, %.0f %% of the used %.0f x %.0f mm)" % (
-            i, SHEET_W, SHEET_H, 100 * true / (SHEET_W * SHEET_H), 100 * true / (ew * eh), ew, eh))
+        report.append("%s%d.svg (%.0f x %.0f; material %.0f %% of the sheet, %.0f %% of the used %.0f x %.0f mm)" % (
+            ply_name, i, SHEET_W, SHEET_H, 100 * true / (SHEET_W * SHEET_H), 100 * true / (ew * eh), ew, eh))
         report += ["  " + line(l) + ("  rot %d" % r if r else "") for l, _, _, _, r in sh]
 
-    for name, group, w, h in (("acrylic_3mm", acr, SHEET_W, SHEET_H), ("boards_1mm", brd, SHEET_W, SHEET_H)):
+    for name, group, w, h in (("acrylic_3mm", acr, SMALL_W, SMALL_H), ("boards_1mm", brd, SMALL_W, SMALL_H)):
         if not group:
             continue
         sh = nest([(b.Label, parts[b.Label]) for b in group], w, h)
         if len(sh) > 1:
             raise SystemExit("%s does not fit on one %.0f x %.0f sheet" % (name, w, h))
-        write_sheet(os.path.join(OUT_DIR, name + ".svg"), sh[0], w, h)
+        write_sheet(os.path.join(out_dir, name + ".svg"), sh[0], w, h)
         report += ["", name + ".svg"] + ["  " + line(b.Label) for b in group]
 
     for label in MARKINGS:
         if label in parts:
             tname = label.replace("_Body", "") + "_template.svg"
-            write_template(os.path.join(OUT_DIR, tname), label, parts[label])
+            write_template(os.path.join(out_dir, tname), label, parts[label])
             report += ["", "%s -> draw on layer '%s', save as markings/%s (%s)" % (
                 tname, MARK_LAYER, MARKINGS[label], "in use" if marks_layer(label) else "not created yet")]
 
@@ -490,9 +497,10 @@ def main():
     report.append("plywood bbox area %.0f mm2 on %d sheet(s)" % (area, len(sheets)))
     if missing:
         report.append("MISSING: " + ", ".join(missing))
-    open(os.path.join(OUT_DIR, "panels_report.txt"), "w").write("\n".join(report) + "\n")
-    # only now drop files from earlier runs that this run did not write (e.g. a sheet3 that is no longer needed)
-    for old in glob.glob(os.path.join(OUT_DIR, "*.svg")) + glob.glob(os.path.join(OUT_DIR, "*.dxf")):
+    open(os.path.join(out_dir, "panels_report.txt"), "w").write("\n".join(report) + "\n")
+    # only now drop auto sheets of earlier runs that this run did not write (e.g. a sheet3
+    # that is no longer needed). Never anything else: the folder may hold hand-made files.
+    for old in glob.glob(os.path.join(out_dir, ply_name + "*.svg")):
         if os.path.getmtime(old) < START:
             os.remove(old)
     print("\n".join(report))

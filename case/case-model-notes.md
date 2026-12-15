@@ -116,18 +116,20 @@ the source of truth; this file records the design intent and the non-obvious bit
   every call time out (30 s) because the whole model recomputed.
 - Recomputing the pattern took ~7 s per panel at 10 mm pitch.
 
-## Panel export (`export_panels.py` -> `export/panels/*.svg`)
+## Panel export (`export_panels.py` -> `export/panels_<T>mm/*.svg`)
 
 - Headless, independent of the GUI session (the MCP `execute_code` timed out on the
   935-object doc): `flatpak run --command=FreeCADCmd org.freecad.FreeCAD case/export_panels.py`.
-  Re-run after any model change; it rewrites `export/panels/*.svg`.
-- Files: `plywood_3mm_sheetN.svg` (3 mm poplar panels + levers, 600 x 400 sheets),
+  Reads `box/case_4mm_fingerjoints.FCStd` (saved state). Re-run after any model change.
+  `export/panels/` holds the earlier 3 mm files and is no longer written.
+- Files: `plywood_<T>mm_auto_sheetN.svg` (poplar panels, button spacers + levers,
+  1200 x 600 sheets; copy before hand-nesting, the `auto` files are rewritten),
   `acrylic_3mm.svg`, `boards_1mm.svg`, `<name>_template.svg`, `panels_report.txt`.
   Nesting is shape-based, not bbox: each part's true outline (holes stay free, so small
   parts may sit inside big cutouts) is rasterised on a 1 mm grid, dilated by the gap
   (`GAP` 3 -> 3..4 mm real), and placed by FFT collision test in 4 orientations
-  (0/90/180/270). `TRIALS` random part orders x 3 placement rules (default 300, ~2.5 min;
-  `LIGHTDESK_TRIALS=40` for a quick run) - fewest sheets, then smallest used area on the
+  (0/90/180/270). `TRIALS` random part orders x 3 placement rules (default 1 = quick pass, sorted by hand;
+  `LIGHTDESK_TRIALS=300` to search for tight nesting) - fewest sheets, then smallest used area on the
   emptiest sheet. Plywood true area is ~114 % of one sheet, so 2 sheets is the minimum.
   New files are written before stale ones are removed.
   Real SVG lines/circles/arcs, 1 unit = 1 mm, one `<g id=body label>` per part.
