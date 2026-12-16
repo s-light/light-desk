@@ -27,7 +27,7 @@ plywood_4mm_auto_sheet1.svg (1200 x 600; material 40 % of the sheet, 40 % of the
   label_lever_right_Body           26.8     20.0      5  rot 90
   label_lever_left_Body            20.0     26.8      5  rot 90
 
-acrylic_3mm.svg
+acrylic_4mm.svg
   label_front_acrylic_Body        172.0     34.0     14
   label_back_acrylic_Body         134.0     28.0      4
 

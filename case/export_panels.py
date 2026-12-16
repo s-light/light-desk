@@ -11,7 +11,7 @@ Output (case/export/panels_<T>mm/, T = material_thickness of the model),
   plywood_<T>mm_auto_sheetN.svg  poplar panels, button spacers + levers, nested on
                           SHEET_W x SHEET_H (copy before hand-nesting: the
                           "auto" files are rewritten on every run, nothing else is)
-  acrylic_3mm.svg         front/back label acrylic
+  acrylic_<A>mm.svg       front/back label acrylic (A = label_params.thickness)
   boards_1mm.svg          protoboards (1 mm wood) incl. pin holes of the
                           buttons (from the switch model's Sketch_PinHoles) and
                           the rotary encoder (slice of the Alps model)
@@ -493,7 +493,8 @@ def main():
             ply_name, i, SHEET_W, SHEET_H, 100 * true / (SHEET_W * SHEET_H), 100 * true / (ew * eh), ew, eh))
         report += ["  " + line(l) + ("  rot %d" % r if r else "") for l, _, _, _, r in sh]
 
-    for name, group, w, h in (("acrylic_3mm", acr, SMALL_W, SMALL_H), ("boards_1mm", brd, SMALL_W, SMALL_H)):
+    acrylic_name = "acrylic_%gmm" % doc.getObjectsByLabel("label_params")[0].thickness.Value
+    for name, group, w, h in ((acrylic_name, acr, SMALL_W, SMALL_H), ("boards_1mm", brd, SMALL_W, SMALL_H)):
         if not group:
             continue
         sh = nest([(b.Label, parts[b.Label]) for b in group], w, h)

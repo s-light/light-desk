@@ -44,7 +44,7 @@ the source of truth; this file records the design intent and the non-obvious bit
 
 ## Label window above the faders (`label_window_Part`, `label_params`)
 
-- Front acrylic (3 mm) with a rounded ear around each screw, sits flush in a window in
+- Front acrylic (4 mm, `label_params.thickness`) with a rounded ear around each screw, sits flush in a window in
   the outer panel and is screwed to the inner panel with one countersunk screw per
   side (countersink by hand). The same screws carry the levers.
 - Smaller back acrylic sits in a window in the inner panel (room for backlighting,
@@ -124,7 +124,7 @@ the source of truth; this file records the design intent and the non-obvious bit
   `export/panels/` holds the earlier 3 mm files and is no longer written.
 - Files: `plywood_<T>mm_auto_sheetN.svg` (poplar panels, button spacers + levers,
   1200 x 600 sheets; copy before hand-nesting, the `auto` files are rewritten),
-  `acrylic_3mm.svg`, `boards_1mm.svg`, `<name>_template.svg`, `panels_report.txt`.
+  `acrylic_<A>mm.svg`, `boards_1mm.svg`, `<name>_template.svg`, `panels_report.txt`.
   Nesting is shape-based, not bbox: each part's true outline (holes stay free, so small
   parts may sit inside big cutouts) is rasterised on a 1 mm grid, dilated by the gap
   (`GAP` 3 -> 3..4 mm real), and placed by FFT collision test in 4 orientations
